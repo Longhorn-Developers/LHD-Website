@@ -5,9 +5,14 @@ import Image from "next/image";
 import { HeroHeadline, PopSticker } from "./components/HeroReveal";
 import Reveal from "./components/Reveal";
 import { HOME_IMAGES } from "./images";
-
+import { useRouter } from "next/navigation";
+import type { WorkKey } from "./works";
 
 export default function Home() {
+  const router = useRouter();
+  const href = (key: WorkKey) => `/projects/${key}`;
+  const open = (key: WorkKey) => () => router.push(href(key), { scroll: false });
+
   return (
     <main className="overflow-hidden font-sans">
       {/* Hero */}
@@ -126,18 +131,19 @@ export default function Home() {
           <a href="#" className="text-xs text-charcoal hover:text-burnt-orange  transition-all duration-300">See all projects ↗</a>
         </Reveal>
         <ul className="mt-7 grid grid-cols-1 gap-4 xl:grid-cols-12">
-          <Reveal as="li" className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-7 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
+          <Reveal as="li" onClick={open("registration")} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-7 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
             <div className="mb-3 pr-12">
               <h3 className="text-xl font-semibold leading-tight tracking-tight">UT Registration Plus</h3>
               <p className="mt-1 text-base leading-tight text-charcoal/80">Stay on top of registration</p>
             </div>
-            <a
-              href="#"
+            <Link
+              href={href("registration")}
+              scroll={false}
               aria-label="View UT Registration Plus"
               className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white"
             >
               ↗
-            </a>
+            </Link>
             <div
               className="relative aspect-[1.82/1] overflow-hidden rounded-lg bg-[#e5e4dc]"
               style={{
@@ -164,12 +170,12 @@ export default function Home() {
               />
             </div>
           </Reveal>
-          <Reveal as="li" delay={0.08} className="relative flex flex-col rounded-xl bg-[#f6f5f2] p-3 xl:col-span-5 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
+          <Reveal as="li" onClick={open("mobilize")} delay={0.08} className="relative flex flex-col rounded-xl bg-[#f6f5f2] p-3 xl:col-span-5 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
             <div className="mb-3 pr-12">
               <h3 className="text-xl font-semibold leading-tight">Mobilize UT</h3>
               <p className="mt-1 text-base text-charcoal/80">Accessibility, made easy</p>
             </div>
-            <a href="#" aria-label="View Mobilize UT" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</a>
+            <Link href={href("mobilize")} scroll={false} aria-label="View Mobilize UT" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</Link>
             <div
               className="relative min-h-[380px] flex-1 overflow-hidden rounded-lg bg-[#f8971f] xl:min-h-[420px]"
               style={{
@@ -209,12 +215,12 @@ export default function Home() {
               </span>
             </div>
           </Reveal>
-          <Reveal as="li" delay={0.16} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-5 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
+          <Reveal as="li" onClick={open("bevo")} delay={0.16} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-5 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
             <div className="mb-3 pr-12">
               <h3 className="text-xl font-semibold leading-tight">Pet Bevo</h3>
               <p className="mt-1 text-base text-charcoal/80">Lock in with Bevo</p>
             </div>
-            <a href="#" aria-label="View Pet Bevo" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</a>
+            <Link href={href("bevo")} scroll={false} aria-label="View Pet Bevo" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</Link>
             <div
               className="relative h-[230px] overflow-hidden rounded-lg bg-[#579d43]"
               style={{
@@ -237,12 +243,12 @@ export default function Home() {
               </span>
             </div>
           </Reveal>
-          <Reveal as="li" delay={0.24} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-7 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
+          <Reveal as="li" onClick={open("loop")} delay={0.24} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-7 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
             <div className="mb-3 pr-12">
               <h3 className="text-xl font-semibold leading-tight">Longhorn Loop</h3>
               <p className="mt-1 text-base text-charcoal/80">Stay in the loop</p>
             </div>
-            <a href="#" aria-label="View Longhorn Loop" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</a>
+            <Link href={href("loop")} scroll={false} aria-label="View Longhorn Loop" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</Link>
             <div
               className="relative h-[230px] overflow-hidden rounded-lg bg-[#ffd600]"
               style={{

@@ -24,6 +24,7 @@ export const HOME_IMAGES = {
   // Selected Works: Mobilize UT
   mobilizeIcon: "/home_page_images/mobilize_ut_icon.png",
   mobilizePhone: "/home_page_images/mobilize_ut_phone.png",
+  mobilizePreview: "/home_page_images/mobilize_ut_product_preview.png",
 
   // Selected Works: Pet Bevo
   bevoIllustration: "/home_page_images/bevo_illustration.png",
