@@ -5,14 +5,10 @@ import Image from "next/image";
 import { HeroHeadline, PopSticker } from "./components/HeroReveal";
 import Reveal from "./components/Reveal";
 import { HOME_IMAGES } from "./images";
-import { useRouter } from "next/navigation";
-import type { WorkKey } from "./works";
+import WorkCard from "./components/WorkCard";
+import { WORKS, type WorkKey } from "./works";
 
 export default function Home() {
-  const router = useRouter();
-  const href = (key: WorkKey) => `/projects/${key}`;
-  const open = (key: WorkKey) => () => router.push(href(key), { scroll: false });
-
   return (
     <main className="overflow-hidden font-sans">
       {/* Hero */}
@@ -131,153 +127,9 @@ export default function Home() {
           <a href="#" className="text-xs text-charcoal hover:text-burnt-orange  transition-all duration-300">See all projects ↗</a>
         </Reveal>
         <ul className="mt-7 grid grid-cols-1 gap-4 xl:grid-cols-12">
-          <Reveal as="li" onClick={open("registration")} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-7 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
-            <div className="mb-3 pr-12">
-              <h3 className="text-xl font-semibold leading-tight tracking-tight">UT Registration Plus</h3>
-              <p className="mt-1 text-base leading-tight text-charcoal/80">Stay on top of registration</p>
-            </div>
-            <Link
-              href={href("registration")}
-              scroll={false}
-              aria-label="View UT Registration Plus"
-              className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white"
-            >
-              ↗
-            </Link>
-            <div
-              className="relative aspect-[1.82/1] overflow-hidden rounded-lg bg-[#e5e4dc]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, #c9c8c0 1px, transparent 1px), linear-gradient(to bottom, #c9c8c0 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-              }}
-            >
-              <Image
-                loading="eager"
-                src={HOME_IMAGES.registrationBrowser}
-                alt="UT Registration Plus browser schedule"
-                width={760}
-                height={470}
-                className="absolute bottom-0 left-1/2 w-[88%] -translate-x-1/2 rounded-t-[8px] object-contain xl:w-[85%]"
-              />
-              <Image
-                loading="eager"
-                src={HOME_IMAGES.registrationExtension}
-                alt="UT Registration Plus Chrome extension"
-                width={1720}
-                height={2200}
-                className="absolute bottom-[-33%] sm:bottom-[-24%] md:bottom-[-24%] left-[5%] z-10 w-[38%] rounded-t-[7px] object-contain shadow-[0_8px_18px_rgba(51,63,72,0.22)] sm:w-[34%] xl:bottom-[-21%] xl:w-[32%]"
-              />
-            </div>
-          </Reveal>
-          <Reveal as="li" onClick={open("mobilize")} delay={0.08} className="relative flex flex-col rounded-xl bg-[#f6f5f2] p-3 xl:col-span-5 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
-            <div className="mb-3 pr-12">
-              <h3 className="text-xl font-semibold leading-tight">Mobilize UT</h3>
-              <p className="mt-1 text-base text-charcoal/80">Accessibility, made easy</p>
-            </div>
-            <Link href={href("mobilize")} scroll={false} aria-label="View Mobilize UT" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</Link>
-            <div
-              className="relative min-h-[380px] flex-1 overflow-hidden rounded-lg bg-[#f8971f] xl:min-h-[420px]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, #d98010 1px, transparent 1px), linear-gradient(to bottom, #d98010 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-              }}
-            >
-              <div className="absolute inset-0 grid grid-cols-2 items-center gap-4 pl-[5%]">
-                <div className="flex translate-y-[0%] sm:translate-y-[-20%] flex-col items-end text-center text-white">
-                  <Image
-                    loading="eager"
-                    src={HOME_IMAGES.mobilizeIcon}
-                    alt=""
-                    width={142}
-                    height={142}
-                    className="mb-2 w-[86%] max-w-[180px]"
-                  />
-                  <span className="w-[86%] max-w-[180px] whitespace-nowrap text-sm font-semibold sm:text-base translate-y-[-20px]">
-                    Mobilize UT
-                  </span>
-                </div>
-                <div className="flex h-full items-end justify-end">
-                  <Image
-                    loading="eager"
-                    src={HOME_IMAGES.mobilizePhone}
-                    alt="Mobilize UT mobile app preview"
-                    width={141}
-                    height={327}
-                    className="h-full w-auto max-w-full object-contain object-bottom top-5 relative"
-                  />
-                </div>
-              </div>
-              <span className="absolute bottom-[8%] right-[4%] z-20 flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs text-charcoal shadow">
-                <span aria-hidden className="size-2 rounded-full bg-[#579d43]" />
-                New Release
-              </span>
-            </div>
-          </Reveal>
-          <Reveal as="li" onClick={open("bevo")} delay={0.16} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-5 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
-            <div className="mb-3 pr-12">
-              <h3 className="text-xl font-semibold leading-tight">Pet Bevo</h3>
-              <p className="mt-1 text-base text-charcoal/80">Lock in with Bevo</p>
-            </div>
-            <Link href={href("bevo")} scroll={false} aria-label="View Pet Bevo" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</Link>
-            <div
-              className="relative h-[230px] overflow-hidden rounded-lg bg-[#579d43]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, #488a37 1px, transparent 1px), linear-gradient(to bottom, #488a37 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-              }}
-            >
-              <Image
-                loading="eager"
-                src={HOME_IMAGES.bevoIllustration}
-                alt="Bevo illustration"
-                width={354}
-                height={122}
-                className="absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 flex justify-center"
-              />
-              <span className="absolute bottom-2 right-3 flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs shadow">
-                <span aria-hidden className="size-2 rounded-full bg-ut-orange" />
-                In Beta
-              </span>
-            </div>
-          </Reveal>
-          <Reveal as="li" onClick={open("loop")} delay={0.24} className="relative rounded-xl bg-[#f6f5f2] p-3 xl:col-span-7 cursor-pointer hover:-translate-y-3 [transition-property:translate] duration-300 [backface-visibility:hidden]">
-            <div className="mb-3 pr-12">
-              <h3 className="text-xl font-semibold leading-tight">Longhorn Loop</h3>
-              <p className="mt-1 text-base text-charcoal/80">Stay in the loop</p>
-            </div>
-            <Link href={href("loop")} scroll={false} aria-label="View Longhorn Loop" className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white">↗</Link>
-            <div
-              className="relative h-[230px] overflow-hidden rounded-lg bg-[#ffd600]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, #d6b800 1px, transparent 1px), linear-gradient(to bottom, #d6b800 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-              }}
-            >
-              <Image
-                loading="eager"
-                src={HOME_IMAGES.longhornLoopIcon}
-                alt=""
-                width={406}
-                height={512}
-                className="absolute bottom-[18%] left-[11%] h-[48%] w-[10%] object-contain"
-              />
-              <p className="absolute bottom-[8%] left-[9%] text-base font-medium text-burnt-orange">
-                Longhorn Loop
-              </p>
-              <Image
-                loading="eager"
-                src={HOME_IMAGES.longhornLoopPhone}
-                alt="Longhorn Loop mobile app"
-                width={441}
-                height={332}
-                className="absolute right-[2%] bottom-[-10%] w-[55%] object-contain xl:right-[9%]"
-              />
-            </div>
-          </Reveal>
+          {(Object.keys(WORKS) as WorkKey[]).map((key, i) => (
+            <WorkCard key={key} workKey={key} index={i} />
+          ))}
         </ul>
       </section>
 

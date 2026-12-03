@@ -15,6 +15,11 @@ export const WORKS = {
       { src: HOME_IMAGES.registrationBrowser, alt: "UT Registration Plus browser schedule", fit: "cover" },
       { src: HOME_IMAGES.registrationExtension, alt: "UT Registration Plus Chrome extension", fit: "cover" },
     ],
+    card: {
+      span: "xl:col-span-7",
+      background: "#e5e4dc",
+      grid: "#c9c8c0",
+    },
   },
   mobilize: {
     title: "Mobilize UT",
@@ -30,6 +35,12 @@ export const WORKS = {
       { src: HOME_IMAGES.mobilizePhone, alt: "Mobilize UT mobile app preview", fit: "contain" },
       { src: HOME_IMAGES.mobilizeIcon, alt: "Mobilize UT icon", fit: "contain" },
     ],
+    card: {
+      span: "xl:col-span-5",
+      background: "#f8971f",
+      grid: "#d98010",
+      badgeDot: "#579d43",
+    },
   },
   bevo: {
     title: "Pet Bevo",
@@ -42,6 +53,12 @@ export const WORKS = {
     screenshots: [
       { src: HOME_IMAGES.bevoIllustration, alt: "Pet Bevo illustration", fit: "contain" },
     ],
+    card: {
+      span: "xl:col-span-5",
+      background: "#579d43",
+      grid: "#488a37",
+      badgeDot: "var(--color-ut-orange)",
+    },
   },
   loop: {
     title: "Longhorn Loop",
@@ -55,7 +72,12 @@ export const WORKS = {
       { src: HOME_IMAGES.longhornLoopPhone, alt: "Longhorn Loop mobile app", fit: "contain" },
       { src: HOME_IMAGES.longhornLoopIcon, alt: "Longhorn Loop icon", fit: "contain" },
     ],
-  },
+    card: {
+      span: "xl:col-span-7",
+      background: "#ffd600",
+      grid: "#d6b800",
+    },
+  }
 } satisfies Record<string, SelectedWork>;
 
 export type WorkKey = keyof typeof WORKS;

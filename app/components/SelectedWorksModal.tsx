@@ -18,6 +18,17 @@ export interface SelectedWork {
   figmaHref?: string;
   /** Up to three screenshots; the grid layout adapts to the count. */
   screenshots?: ReadonlyArray<Screenshot>;
+  /** How the work's card looks on the home page. */
+  card?: {
+    /** Grid column span, e.g. "xl:col-span-7". */
+    span: string;
+    /** Card art background color. */
+    background: string;
+    /** Color of the grid lines over the background. */
+    grid: string;
+    /** Show the status as a badge on the card, with this dot color. */
+    badgeDot?: string;
+  };
 }
 
 export interface Screenshot {
