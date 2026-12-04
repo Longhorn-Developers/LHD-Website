@@ -1,7 +1,21 @@
 @import "tailwindcss";
 
-:root {
-  /* TODO: add custom default UT org tailwind colors */
+@theme inline {
+  /* UT brand colors */
+  --color-burnt-orange: #bf5700;
+  --color-ut-orange: #f8971f;
+  --color-ut-yellow: #ffd600;
+  --color-ink: #1f1f1f;
+  --color-charcoal: #333f48;
+
+  /* Wireframe placeholder greys */
+  --color-surface: #f5f5f5;
+  --color-placeholder: #d9d9d9;
+  --color-button: #e8e8e8;
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-staatliches), var(--font-plex-sans), sans-serif;
 }
 
 * {
@@ -10,4 +24,117 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background: white;
+  color: #1f1f1f;
+}
+
+@keyframes not-found-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -18px;
+  }
+}
+
+.not-found-float {
+  animation: not-found-float 4.5s ease-in-out infinite;
+}
+
+.not-found-float-delay-1 {
+  animation-delay: -1.2s;
+}
+
+.not-found-float-delay-2 {
+  animation-delay: -2.4s;
+}
+
+.not-found-float-delay-3 {
+  animation-delay: -3.6s;
+}
+
+@keyframes hero-content-reveal {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-sticker-reveal {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.hero-content-reveal {
+  animation: hero-content-reveal 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-sticker-reveal {
+  animation: hero-sticker-reveal 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 100ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 180ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 260ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 340ms;
+}
+
+.hero-delay-5 {
+  animation-delay: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-float {
+    animation: none;
+  }
+
+  .hero-content-reveal,
+  .hero-sticker-reveal {
+    animation: none;
+  }
+}
+
+@keyframes slideshow-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.slideshow-track {
+  animation-name: slideshow-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideshow-track {
+    animation: none;
+  }
 }
