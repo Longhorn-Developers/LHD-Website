@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { HOME_IMAGES } from "../images";
@@ -169,14 +168,14 @@ export default function WorkCard({
         <h3 className="text-xl font-semibold leading-tight">{work.title}</h3>
         <p className="mt-1 text-base leading-tight text-charcoal/80">{work.tagline}</p>
       </div>
-      <Link
-        href={href}
-        scroll={false}
+      {/* Click bubbles to the card's onClick, which opens the modal. */}
+      <button
+        type="button"
         aria-label={`View ${work.title}`}
-        className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-[4px] bg-charcoal text-base text-white"
+        className="absolute right-3 top-3 flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] bg-charcoal text-base text-white transition-colors duration-200 hover:bg-burnt-orange"
       >
         ↗
-      </Link>
+      </button>
       <div
         className={art?.frame ?? "relative h-[230px] overflow-hidden rounded-lg"}
         style={{
