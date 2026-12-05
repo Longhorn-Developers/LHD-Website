@@ -1,8 +1,20 @@
 @unocss all;
 
+:root {
+    --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+    --font-display: var(--font-staatliches), var(--font-plex-sans), sans-serif;
+}
+
 body {
-    background-color: theme('colors.theme.bg');
-    color: theme('colors.theme.text');
+    color: theme('colors.theme.black');
+    background-color: theme('colors.theme.paper');
+    font: var(--font-plex-sans);
+    background-image: 
+        linear-gradient(to right, rgba(51,63,72,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(51,63,72,0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 var(--paper-grid-parallax-y, 0px);
 }
 
 .portal-body {
@@ -82,6 +94,7 @@ body {
     left: 0;
     padding: 20px;
     width: 360px;
+    text-align: center;
 }
 
 @media (width <= 1536px) {

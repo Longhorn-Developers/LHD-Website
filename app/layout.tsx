@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Staatliches } from "next/font/google";
 
-// TODO: import all required fonts
-// import { IBM_Plex_Mono, IBM_Plex_Sans, Staatliches } from "next/font/google";
-// const plexSans = IBM_Plex_Sans({
-//   variable: "--font-plex-sans",
-//   subsets: ["latin"],
-//   weight: ["400", "500", "600", "700"],
-//   style: ["normal", "italic"],
-// });
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
 
-// const plexMono = IBM_Plex_Mono({
-//   variable: "--font-plex-mono",
-//   subsets: ["latin"],
-//   weight: ["400", "500", "600", "700"],
-// });
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
 
-// const staatliches = Staatliches({
-//   variable: "--font-staatliches",
-//   subsets: ["latin"],
-//   weight: "400",
-// });
+const staatliches = Staatliches({
+  variable: "--font-staatliches",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 // Static export has no request headers, so the public URL comes from the
 // build environment (set NEXT_PUBLIC_SITE_URL in Cloudflare Pages settings).
@@ -50,10 +49,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        // className={`${plexSans.variable} ${plexMono.variable} ${staatliches.variable}`}
-      >
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${staatliches.variable}`}>
+      <body>
         {children}
       </body>
     </html>

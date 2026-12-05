@@ -66,7 +66,7 @@ function LHDGraphic() {
         <div className="lhd-header">
             <Image src="/lhdlogo.png" width="100" height="100" alt="LHD Logo"
             className="rounded-xl max-2xl:size-20" />
-            <p className="text-2xl 2xl:text-3xl mt-3">Longhorn Developers Application</p>
+            <p className="font-[--font-display] text-5xl 2xl:text-5xl mt-3">Longhorn Developers Application</p>
         </div>
     )
 }
