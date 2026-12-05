@@ -39,7 +39,7 @@ export function ApplicationQuestion({question} : {question: Question}) {
                 value={response}
                 onChange={(e) => updateResponse(e.target.value)}
                 placeholder="Type your response here..."
-                className="w-full min-h-15 h-30 resize-y rounded-md border border-theme-muted p-2"
+                className="question-area"
             />
             {question.wordLimit && 
                 <p className="text-right text-theme-muted text-sm">Words Remaining: {question.wordLimit - getLength(response)}/{question.wordLimit}</p>

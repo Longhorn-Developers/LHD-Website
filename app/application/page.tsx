@@ -12,20 +12,33 @@ export default function ApplicationPortal() {
 
     const [tab, setTab] = useState("general");
     const [roles, setRoles] = useState<string[]>([]);
-    const [teams, setTeams] = useState<string[]>([]);
+    const [teams, setTeams] = useState<string[][]>([[], [], []]);
     const availableTeams = Object.keys(menus).slice(1);
+
+    const createTeamSetter = (rowIndex: number): React.Dispatch<React.SetStateAction<string[]>> => {
+        return (valueOrUpdater) => {
+            setTeams((prevTeams) =>
+                prevTeams.map((row, idx) => {
+                if (idx !== rowIndex) return row;
+                
+                return typeof valueOrUpdater === 'function'
+                    ? valueOrUpdater(row)
+                    : valueOrUpdater;
+                })
+            );
+        };
+    };
 
     return (
         <div className="portal-body 2xl:mt-25!">
             <LHDGraphic />
             <TabSelection tab={tab} setTab={setTab} roles={roles} />
-             
             <Activity mode={tab === "general" ? 'visible' : 'hidden'}>
                 <GeneralBlock roles={roles} setRoles={setRoles} />
             </Activity>
-            {availableTeams.map((team) => (
+            {availableTeams.map((team, index) => (
                 <Activity mode={tab === team ? 'visible' : 'hidden'} key={team} >
-                    <RoleApplicationBlock teams={teams} setTeams={setTeams} tab={team} />
+                    <RoleApplicationBlock teams={teams[index]} setTeams={createTeamSetter(index)} tab={team} />
                 </Activity>
             ))}
         </div>

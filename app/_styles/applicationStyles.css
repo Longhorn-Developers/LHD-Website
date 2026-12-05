@@ -92,9 +92,26 @@ body {
     position: absolute;
     top: 0;
     left: 0;
-    padding: 20px;
+    padding: 50px;
     width: 360px;
     text-align: center;
+}
+
+.question-area {
+    width: 100%;
+    min-height: 60px;
+    height: 120px;
+    resize: vertical;
+    border-radius: 6px;
+    border-width: 1;
+    border-color: theme("colors.theme.muted");
+    padding: 8px;
+    
+}
+
+.question-area:focus {
+    outline: 1px solid theme("colors.ut.burntorange");
+    border: 1px solid theme("colors.ut.burntorange");
 }
 
 @media (width <= 1536px) {
