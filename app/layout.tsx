@@ -41,6 +41,9 @@ export async function generateMetadata(): Promise<Metadata> {
       default: "Longhorn Developers",
       template: "%s",
     },
+    icons: {
+      icon: "/lhdlogo.png"
+    },
     // "TODO: implement",
     description:"",
   };
