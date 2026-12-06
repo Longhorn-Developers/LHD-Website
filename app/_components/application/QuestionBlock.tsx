@@ -34,7 +34,7 @@ export function ApplicationQuestion({question} : {question: Question}) {
 
     return (
         <div className="text-left">
-            <p className="pb-2">{question.description}</p>
+            <p className="pb-2 text-lg">{question.description}</p>
             <textarea
                 value={response}
                 onChange={(e) => updateResponse(e.target.value)}

@@ -4,6 +4,8 @@
     --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
     --font-mono: var(--font-plex-mono), ui-monospace, monospace;
     --font-display: var(--font-staatliches), var(--font-plex-sans), sans-serif;
+    --bracket-size: 13px;
+    --bracket-width: 40px;
 }
 
 body {
@@ -23,6 +25,20 @@ body {
     justify-content: center;
     align-items: center;
     margin: 30px;
+}
+
+.bracket-right {
+    width: var(--bracket-width);
+    border-top: var(--bracket-size) solid theme('colors.ut.burntorange');
+    border-right: var(--bracket-size) solid theme('colors.ut.burntorange');
+    border-bottom: var(--bracket-size) solid theme('colors.ut.burntorange');
+}
+
+.bracket-left {
+    width: var(--bracket-width);
+    border-top: var(--bracket-size) solid theme('colors.ut.burntorange');
+    border-left: var(--bracket-size) solid theme('colors.ut.burntorange');
+    border-bottom: var(--bracket-size) solid theme('colors.ut.burntorange');
 }
 
 .drag-element {
@@ -110,7 +126,7 @@ body {
 }
 
 .question-area:focus {
-    outline: 1px solid theme("colors.ut.burntorange");
+    outline: 2px solid theme("colors.ut.burntorange");
     border: 1px solid theme("colors.ut.burntorange");
 }
 

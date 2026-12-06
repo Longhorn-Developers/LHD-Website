@@ -43,7 +43,7 @@ export default function RoleSelection({roles, setRoles} : RoleProps) {
 
     return (
         <div className="flex flex-col justify-center items-center gap-2">
-            <label htmlFor="teamSelect">Select the roles you'd like to apply for:</label>
+            <label htmlFor="teamSelect" className="font-bold text-lg">Select the roles you'd like to apply for:</label>
             <div
                 id="teamSelect"
                 className="w-fit outline-0 flex flex-row gap-7"
