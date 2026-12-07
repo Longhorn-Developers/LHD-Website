@@ -34,13 +34,19 @@ export const teamOptions: Record<string, string> = {
     "ut-dining": "UT Dining",
     "ut-lectures-plus": "UT Lectures Plus",
     "pet-bevo": "Pet Bevo",
+    "degree-audit-plus": "Degree Audit Plus",
+    "longhorn-lifts": "Longhorn Lifts",
+    "longhorn-studies": "Longhorn Studies",
+    "longhorn-loop": "Longhorn Loop",
+    "mobilize-ut": "Mobilize UT",
+    "internal-tooling": "Internal Tooling",
 }
 
 // A list of all questions. Again, this will probably be grabbed from the database.
 export const questions: Question[]  = [
     {
         ID: 1,
-        description: "Question 1",
+        description: "What is your opinion on Bevo?",
         wordLimit: 10,
         role: "general",
         required: true,
@@ -54,23 +60,37 @@ export const questions: Question[]  = [
     },
     {
         ID: 3,
+        description: "Product Question 2",
+        wordLimit: 150,
+        role: "product",
+        required: true,
+    },
+    {
+        ID: 4,
         description: "Design Question 1",
         wordLimit: 200,
         role: "design",
         required: true,
     },
     {
-        ID: 4,
+        ID: 5,
+        description: "Design Question 2",
+        wordLimit: 100,
+        role: "design",
+        required: true,
+    },
+    {
+        ID: 6,
         description: "Tech Question 1",
         wordLimit: 10,
         role: "tech",
         required: true,
     },
     {
-        ID: 5,
-        description: "Question 2",
+        ID: 7,
+        description: "Tech Question 2",
         wordLimit: 100,
-        role: "general",
+        role: "tech",
         required: true,
     },
 ];

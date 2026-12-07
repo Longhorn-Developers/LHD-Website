@@ -3,25 +3,39 @@ import "../../_styles/applicationStyles.css";
 import { Question, questions } from "../../_data/applicationQuestions";
 import { useState, useRef, Dispatch, SetStateAction } from "react";
 
+interface QuestionBlockProps {
+  tab: string;
+  setResponses: Dispatch<SetStateAction<Record<number, string>>>;
+}
+
 // A component that contains all of the questions of a certain tab.
-export default function QuestionBlock({tab} : {tab : string}) {
+export default function QuestionBlock({tab, setResponses} : QuestionBlockProps) {
     return (
         <div className="lg:w-200 w-[90%] flex flex-col gap-10">
         {questions.filter((question: Question) => question.role == tab)
             .map((question: Question) => (
-                <ApplicationQuestion question={question} key={question.ID} />
+                <ApplicationQuestion question={question} key={question.ID} setResponses={setResponses}/>
         ))}
         </div>
     )
 } 
 
+interface QuestionProps {
+  question: Question;
+  setResponses: Dispatch<SetStateAction<Record<number, string>>>;
+}
+
 // Holds one question. Contains the description and word limit, and also enforces that word limit.
-export function ApplicationQuestion({question} : {question: Question}) {
+export function ApplicationQuestion({question, setResponses} : QuestionProps) {
 
     const [response, setResponse] = useState('');
 
     const updateResponse = (text: string) => {
         if (!question.wordLimit || getLength(text) <= question.wordLimit) {
+            setResponses((prev) => ({
+                ...prev,
+                [question.ID]: text,
+            }));
             setResponse(text);
         }
     }

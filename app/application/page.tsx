@@ -1,7 +1,7 @@
 "use client";
 import "../_styles/applicationStyles.css";
-import { menus } from "../_data/applicationQuestions";
-import { useState, Dispatch, SetStateAction, Activity } from "react";
+import { menus, questions } from "../_data/applicationQuestions";
+import { useState, Dispatch, SetStateAction, Activity, useEffect } from "react";
 import Image from 'next/image';
 import TeamSelection from "../_components/application/TeamSelection";
 import RoleSelection from "../_components/application/RoleSelection";
@@ -14,7 +14,18 @@ export default function ApplicationPortal() {
     const [tab, setTab] = useState("general");
     const [roles, setRoles] = useState<string[]>([]);
     const [teams, setTeams] = useState<string[][]>([[], [], []]);
+    const [responses, setResponses] = useState<Record<number, string>>({});
     const availableTeams = Object.keys(menus).slice(1);
+
+    useEffect(() => {
+        initializeResponses();
+    }, []);
+
+    const initializeResponses = () => {
+        for (const question of questions) {
+            responses[question.ID] = "";
+        }
+    }
 
     const createTeamSetter = (rowIndex: number): React.Dispatch<React.SetStateAction<string[]>> => {
         return (valueOrUpdater) => {
@@ -35,11 +46,11 @@ export default function ApplicationPortal() {
             <LHDGraphic />
             <TabSelection tab={tab} setTab={setTab} roles={roles} />
             <Activity mode={tab === "general" ? 'visible' : 'hidden'}>
-                <GeneralBlock roles={roles} setRoles={setRoles} />
+                <GeneralBlock roles={roles} setRoles={setRoles} setResponses={setResponses}/>
             </Activity>
             {availableTeams.map((team, index) => (
                 <Activity mode={tab === team ? 'visible' : 'hidden'} key={team} >
-                    <RoleApplicationBlock teams={teams[index]} setTeams={createTeamSetter(index)} tab={team} />
+                    <RoleApplicationBlock teams={teams[index]} setTeams={createTeamSetter(index)} tab={team} setResponses={setResponses}/>
                 </Activity>
             ))}
         </div>
@@ -49,32 +60,34 @@ export default function ApplicationPortal() {
 interface RoleProps {
   roles: string[];
   setRoles: Dispatch<SetStateAction<string[]>>;
+  setResponses: Dispatch<SetStateAction<Record<number, string>>>;
 }
 
-function GeneralBlock({roles, setRoles}: RoleProps) {
+function GeneralBlock({roles, setRoles, setResponses}: RoleProps) {
     return (
         <>
             <BracketContainer>
                 <RoleSelection roles={roles} setRoles={setRoles} />
             </BracketContainer>
-            <QuestionBlock tab="general" />
+            <QuestionBlock tab="general" setResponses={setResponses}/>
         </>
     )
 }
 
 interface RoleApplicationProps {
-  teams: string[];
-  setTeams: Dispatch<SetStateAction<string[]>>;
-  tab: string;
+    teams: string[];
+    setTeams: Dispatch<SetStateAction<string[]>>;
+    tab: string;
+    setResponses: Dispatch<SetStateAction<Record<number, string>>>;
 }
 
-function RoleApplicationBlock({teams, setTeams, tab}: RoleApplicationProps) {
+function RoleApplicationBlock({teams, setTeams, tab, setResponses}: RoleApplicationProps) {
     return (
         <>
             <BracketContainer>
                 <TeamSelection teams={teams} setTeams={setTeams} />
             </BracketContainer>
-            <QuestionBlock tab={tab} />
+            <QuestionBlock tab={tab} setResponses={setResponses} />
         </>
     )
 }
