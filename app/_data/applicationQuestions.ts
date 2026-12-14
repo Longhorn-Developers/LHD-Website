@@ -40,6 +40,7 @@ export const teamOptions: Record<string, string> = {
     "longhorn-loop": "Longhorn Loop",
     "mobilize-ut": "Mobilize UT",
     "internal-tooling": "Internal Tooling",
+    "lhd-website": "LHD Website"
 }
 
 // A list of all questions. Again, this will probably be grabbed from the database.

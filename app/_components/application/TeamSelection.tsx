@@ -52,9 +52,9 @@ export default function TeamSelection({teams, setTeams} : TeamProps) {
     return (
         <>
             <p className="font-bold text-lg">Select the teams you wish to apply for and your order of preference (max 4):</p>
-            <div className="flex flex-row justify-center gap-5">
-                <ul className="list-none p-0 lg:w-80 w-65 text-theme-black">
-                {teams.map((id, index) => (
+            <div className="flex md:flex-row flex-col justify-center items-center gap-5">
+                <ul className="list-none p-0 lg:w-90 w-72 text-theme-black">
+                 {teams.map((id, index) => (
                     <li
                     key={id}
                     draggable
@@ -72,7 +72,7 @@ export default function TeamSelection({teams, setTeams} : TeamProps) {
                     </li>
                 ))}
                 </ul>
-                <ul className="list-none p-0 w-60 flex flex-col gap-2 my-3">
+                <ul className="list-none p-0 w-fit grid grid-cols-2 gap-2 my-3">
                 {Object.entries(teamOptions).map(([id, label]) => (
                     <li key={id} className={`${greyedOut(id) ? "text-theme-muted" : "add-team"}`} onClick={() => addTeam(id)}>
                         <p><b className="px-1">+</b> {label}</p>
