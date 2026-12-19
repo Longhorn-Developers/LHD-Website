@@ -66,21 +66,62 @@ body {
     appearance: none;
     -webkit-appearance: none;
     margin: 0;
+
+    width: 22px;
+    height: 22px;
+    border: 1px solid gray;
+    border-radius: 50%;
+    display: grid;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    position: absolute;
+    top: 10px;
+    left: 10px;
 }
 
-.role-container {
-    height: 30px;
+.role-input::before {
+    position: relative;
+    content: "";
 
+    inset: 0;
+    margin: auto;
+
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+    transition: transform 0.15s ease-in-out;
+}
+
+.role-input:checked {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.role-input:checked::before {
+    transform: scale(1);
+}
+
+
+.role-container {
+    height: 200px;
+    width: 200px;
     z-index: 1;
     position: relative;
-    padding: 20px;
     overflow: hidden;
     transition: transform 0.3s ease-in-out;
     border-radius: 10px;
 
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 5px;
+
+    font-size: 20px;
+    border: 1px solid black;
 
 }
 
@@ -97,7 +138,7 @@ body {
 }
 
 .role-container:hover {
-    transform: scale(1.06);
+    transform: scale(1.03);
 }
 
 .role-container:has(input[type="checkbox"]:checked)::before {

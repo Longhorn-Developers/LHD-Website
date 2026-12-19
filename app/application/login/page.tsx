@@ -16,10 +16,11 @@ export default function ApplicationLogin() {
                 </div>
 
                 <button className="bg-ut-burntorange h-10 w-30 rounded-xl text-gray-100 hover:scale-105 transition-ease-in-out duration-400">
-                    Login
+                    Login 
                 </button>
 
                 <p className="login-divider">OR</p>
+                {/* Need to integrate Google/GitHub login services */}
             </div>
         </div>
     )

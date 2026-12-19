@@ -18,6 +18,8 @@ export type Question = {
 // A type of all possible roles.
 export type Role = "product" | "design" | "tech" | "general";
 
+export const selectableRoles = ["product", "design", "tech"]
+
 // Stores the titles and IDs of each menu.
 export const menus: Record<string, string> = {
     "general": "General Questions",
@@ -101,6 +103,6 @@ export const questions: Question[]  = [
 export const menuColors: Record<string, string> = {
     "general": "ut-burntorange",
     "tech": "ut-orange",
-    "design": "ut-blue",
+    "design": "ut-teal",
     "product": "ut-green",
 }

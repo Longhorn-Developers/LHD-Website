@@ -1,7 +1,8 @@
 "use client";
 import "../../_styles/applicationStyles.css";
-import { menus, menuColors } from "../../_data/applicationQuestions";
+import { menus, menuColors, selectableRoles } from "../../_data/applicationQuestions";
 import { useState, useRef, Dispatch, SetStateAction } from "react";
+import { CodeXml, Palette, Lightbulb, LucideIcon } from 'lucide-react';
 
 export interface RoleProps {
   roles: string[];
@@ -17,8 +18,14 @@ export default function RoleSelection({roles, setRoles} : RoleProps) {
     const beforeBackgroundColors: Record<string, string> = {
         "general": "!before:ut-burntorange",
         "tech": "!before:bg-ut-orange",
-        "design": "!before:bg-ut-blue",
+        "design": "!before:bg-ut-teal",
         "product": "!before:bg-ut-green",
+    }
+
+    const icons: Record<string, LucideIcon> = {
+        "tech": CodeXml,
+        "design": Palette,
+        "product": Lightbulb,
     }
 
     const handleReadCheckboxes = () => {
@@ -46,19 +53,25 @@ export default function RoleSelection({roles, setRoles} : RoleProps) {
             <label htmlFor="teamSelect" className="font-bold text-lg">Select the roles you'd like to apply for:</label>
             <div
                 id="teamSelect"
-                className="w-fit outline-0 flex flex-row gap-7"
+                className="w-fit outline-0 flex md:flex-row flex-col gap-7"
                 ref={containerRef}
             >
-                {Object.entries(menus).slice(1).map(([id, label]) => (
-                    <label key={id} className={`role-container ${beforeBackgroundColors[id]}`}
+                {selectableRoles.map((role, index) => (
+                    <label key={role} className={`role-container ${beforeBackgroundColors[role]}`}
                     >
-                        <input type="checkbox" key={id} value={id} 
+                        <input type="checkbox" key={role} value={role} 
                         onChange={handleReadCheckboxes} className="role-input"
                         />
-                        <p>{label.split(" ")[0]}</p>
+                        <RoleIcon icon={icons[role]} />
+                        <p>{ role.charAt(0).toUpperCase() + role.slice(1) }</p>
                     </label>
                 ))}
             </div>
         </div>
     );
+}
+
+function RoleIcon({icon} : {icon: LucideIcon}) {
+    const Icon = icon ?? CodeXml;
+    return <Icon className="size-20" />
 }

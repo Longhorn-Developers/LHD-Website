@@ -48,7 +48,13 @@ export function ApplicationQuestion({question, setResponses} : QuestionProps) {
 
     return (
         <div className="text-left">
-            <p className="pb-2 text-lg">{question.description}</p>
+            <p className="pb-2 text-lg">{question.description}
+                {question.required && 
+                    <span className="text-theme-red pl-0.5">
+                        *
+                    </span>
+                }
+            </p>
             <textarea
                 value={response}
                 onChange={(e) => updateResponse(e.target.value)}
